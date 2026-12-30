@@ -19,7 +19,7 @@ export function ShopToolbar({
   const chips = [{ id: "all", title: t("shop.all"), slug: "all" }, ...categories];
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl glass p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div id="shop" className="scroll-mt-28 flex flex-col gap-4 rounded-2xl glass p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-2">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-ink-800/70 ring-1 ring-gold-500/15">
           <LayoutGrid className="h-[18px] w-[18px] text-gold-400" />
@@ -40,13 +40,13 @@ export function ShopToolbar({
               key={c.id}
               href={c.slug === "all" ? "#" : `#${c.slug}`}
               onClick={() => setActive(c.id)}
-              className={`shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 ${
+              className={`shrink-0 cursor-pointer rounded-xl px-4 py-2.5 text-sm font-bold tracking-wide transition-all duration-200 ${
                 isActive
-                  ? "bg-gradient-to-r from-gold-400 to-gold-600 text-ink-950"
+                  ? "bg-gradient-to-r from-gold-300 to-gold-600 text-white shadow-[0_8px_18px_-8px_rgba(216,90,48,0.8)]"
                   : "bg-ink-800/60 text-parchment-dim ring-1 ring-gold-500/12 hover:text-parchment"
               }`}
             >
-              {c.title.split(" — ")[0]}
+              {c.title.split(" — ")[0].replace(/^Blox Fruits Account:\s*/, "")}
             </a>
           );
         })}

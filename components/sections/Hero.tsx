@@ -1,36 +1,17 @@
 "use client";
 
-import { useRef } from "react";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  type MotionValue,
-} from "framer-motion";
-import {
-  Coins,
-  Swords,
-  Cherry,
-  Shield,
-  Boxes,
-  ShieldCheck,
-  Zap,
-  BadgeDollarSign,
-  Headphones,
-  ArrowRight,
-  type LucideIcon,
-} from "lucide-react";
-import { Particles } from "./Particles";
+import { motion } from "framer-motion";
+import { ShieldCheck, Zap, BadgeDollarSign, Headphones, ArrowRight } from "lucide-react";
 import { useT } from "@/components/i18n/LangProvider";
 
-const tags: { icon: LucideIcon; title: string; sub: string; side: "l" | "r"; y: string }[] = [
-  { icon: Coins, title: "ROBUX", sub: "Cheap & Safe", side: "l", y: "12%" },
-  { icon: Swords, title: "MM2 ITEM", sub: "Cheap & Fast", side: "l", y: "42%" },
-  { icon: Cherry, title: "BLOX FRUITS", sub: "Accounts", side: "l", y: "72%" },
-  { icon: Shield, title: "RAID SERVICE", sub: "Pro Team", side: "r", y: "16%" },
-  { icon: Boxes, title: "ITEMS", sub: "Cheapest", side: "r", y: "46%" },
-  { icon: ShieldCheck, title: "TRUSTED", sub: "Seller", side: "r", y: "76%" },
+// DEMO B — dải đầu trang sáng, không video. Ảnh fruit từ Blox Fruits Wiki.
+const W = "https://static.wikia.nocookie.net/roblox-blox-piece/images";
+const fruits = [
+  { src: `${W}/4/40/Dragon_%28West%29_Fruit.png/revision/latest?cb=20241222155217`, alt: "West Dragon", cls: "left-[4%] top-[8%] h-32 w-32 sm:h-40 sm:w-40", delay: 0 },
+  { src: `${W}/6/65/Kitsune_Fruit.png/revision/latest?cb=20241223162956`, alt: "Kitsune", cls: "right-[6%] top-[4%] h-24 w-24 sm:h-28 sm:w-28", delay: 0.6 },
+  { src: `${W}/2/2f/Magnet_Fruit.png/revision/latest?cb=20260905110645`, alt: "Magnet", cls: "right-[30%] bottom-[6%] h-20 w-20 sm:h-24 sm:w-24", delay: 1.2 },
+  { src: `${W}/5/52/Requiem_Eagle_Fruit.png/revision/latest?cb=20250928001211`, alt: "Requiem Eagle", cls: "left-[30%] bottom-[2%] h-16 w-16 sm:h-20 sm:w-20", delay: 1.8 },
+  { src: `${W}/0/02/Dough_Fruit.png/revision/latest?cb=20260806235727`, alt: "Dough", cls: "right-[2%] bottom-[16%] h-20 w-20 sm:h-24 sm:w-24", delay: 2.4 },
 ];
 
 const trust = [
@@ -40,183 +21,104 @@ const trust = [
   { icon: Headphones, key: "trust.support" },
 ];
 
-function Layer({
-  depth,
-  mx,
-  my,
-  children,
-  className,
-}: {
-  depth: number;
-  mx: MotionValue<number>;
-  my: MotionValue<number>;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  const x = useTransform(mx, (v) => v * depth);
-  const y = useTransform(my, (v) => v * depth);
-  return (
-    <motion.div style={{ x, y }} className={className}>
-      {children}
-    </motion.div>
-  );
-}
-
 export function Hero() {
   const t = useT();
-  const ref = useRef<HTMLDivElement>(null);
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const mx = useSpring(rawX, { stiffness: 80, damping: 18 });
-  const my = useSpring(rawY, { stiffness: 80, damping: 18 });
-
-  function handleMove(e: React.MouseEvent) {
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    rawX.set(((e.clientX - r.left) / r.width - 0.5) * 40);
-    rawY.set(((e.clientY - r.top) / r.height - 0.5) * 40);
-  }
 
   return (
-    <section
-      ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={() => {
-        rawX.set(0);
-        rawY.set(0);
-      }}
-      className="relative isolate overflow-hidden rounded-3xl ring-1 ring-gold-500/15 glow-royal"
-    >
-      {/* ---- Dark base (fallback if video fails) ---- */}
-      <div className="absolute inset-0 -z-30 bg-gradient-to-br from-ink-900 via-ink-850 to-ink-950" />
+    <section className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-[#ffe9dc] via-[#fff4e6] to-[#ffe2c4] ring-1 ring-[#f6d3bd]">
+      {/* Đốm màu nền */}
+      <div className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-[#ffb08a]/45 blur-3xl" />
+      <div className="absolute -bottom-28 -left-20 -z-10 h-80 w-80 rounded-full bg-[#ffd76e]/40 blur-3xl" />
 
-      {/* ---- Background video: flying dragon (LoL-style full-bleed loop) ---- */}
-      <video
-        className="absolute inset-0 -z-20 h-full w-full object-cover [object-position:50%_42%]"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster="/hero/hero-poster.jpg"
-      >
-        <source src="/hero/hero.mp4" type="video/mp4" />
-      </video>
-
-      {/* ---- Readability overlays (keep text legible over the footage) ---- */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950 via-ink-950/45 to-ink-950/25" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(115%_85%_at_50%_46%,transparent_38%,rgba(6,6,10,0.72))]" />
-      {/* subtle colour tint to marry footage with the palette */}
-      <div className="animate-aurora absolute -right-16 top-6 -z-10 h-80 w-80 rounded-full bg-royal-700/20 blur-[110px] [animation-delay:-6s]" />
-      <div className="animate-aurora absolute -left-20 bottom-0 -z-10 h-72 w-80 rounded-full bg-gold-800/20 blur-[110px] [animation-delay:-10s]" />
-
-      <Particles count={40} />
-
-      {/* ---- Floating service chips (parallax) ---- */}
-      {tags.map((tag, i) => (
-        <Layer
-          key={tag.title}
-          depth={0.5 + (i % 3) * 0.18}
-          mx={mx}
-          my={my}
-          className={`absolute z-10 hidden md:block ${tag.side === "l" ? "left-5 lg:left-8" : "right-5 lg:right-8"}`}
-        >
-          <div style={{ top: tag.y }} className="absolute">
-            <motion.div
-              initial={{ opacity: 0, x: tag.side === "l" ? -24 : 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3 + i * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="group flex w-[160px] cursor-pointer items-center gap-3 rounded-xl glass px-3 py-2.5 ring-gold transition-all duration-300 hover:-translate-y-0.5 hover:glow-gold"
-            >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-ink-900/60 ring-1 ring-gold-500/20">
-                <tag.icon className="h-[18px] w-[18px] text-gold-400" />
-              </span>
-              <span className="leading-tight">
-                <span className="block font-display text-[12px] font-bold tracking-wider text-parchment">
-                  {tag.title}
-                </span>
-                <span className="block text-[10px] uppercase tracking-wide text-muted">
-                  {tag.sub}
-                </span>
-              </span>
-            </motion.div>
-          </div>
-        </Layer>
-      ))}
-
-      {/* ---- Center stage ---- */}
-      <div className="relative z-20 mx-auto flex min-h-[520px] max-w-3xl flex-col items-center justify-center px-6 py-20 text-center sm:min-h-[600px] lg:min-h-[640px]">
-        <Layer depth={-0.3} mx={mx} my={my} className="flex flex-col items-center">
+      <div className="grid items-center gap-6 px-6 py-10 sm:px-10 md:grid-cols-[1.1fr_1fr] md:py-12">
+        {/* Chữ */}
+        <div className="text-center md:text-left">
           <motion.span
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.6 }}
-            className="mb-4 inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.3em] text-parchment-dim"
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.25em] text-gold-600 ring-1 ring-[#f6d3bd]"
           >
-            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full text-emerald-soft" style={{ background: "var(--color-emerald-soft)" }} />
+            <span className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--color-emerald-soft)" }} />
             {t("hero.badge")}
           </motion.span>
 
           <motion.h1
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.18, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display text-4xl font-black leading-[0.95] tracking-[0.04em] text-gold-grad sm:text-6xl lg:text-7xl"
+            transition={{ delay: 0.08, duration: 0.6 }}
+            className="mt-4 font-display text-4xl font-black leading-[0.95] tracking-[0.03em] text-gold-grad sm:text-5xl lg:text-6xl"
           >
             SUPER TRADING
           </motion.h1>
-
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="mt-5 max-w-xl font-serif text-xl text-parchment-dim sm:text-2xl"
+            transition={{ delay: 0.16, duration: 0.6 }}
+            className="mt-2 font-display text-lg font-bold tracking-wide text-parchment sm:text-xl"
+          >
+            Blox Fruits Accounts
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.22, duration: 0.6 }}
+            className="mx-auto mt-3 max-w-md font-serif text-lg text-parchment-dim md:mx-0"
           >
             {t("hero.tagline")}
           </motion.p>
 
-          {/* CTAs */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.42, duration: 0.6 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3"
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="mt-6 flex flex-wrap items-center justify-center gap-3 md:justify-start"
           >
-            <button className="group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-b from-gold-300 to-gold-600 px-6 py-3 text-sm font-bold tracking-wide text-ink-950 transition-all duration-200 hover:from-gold-200 hover:to-gold-500 hover:glow-gold">
+            <a
+              href="#shop"
+              className="group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-b from-gold-300 to-gold-600 px-6 py-3 text-sm font-bold tracking-wide text-white shadow-[0_10px_24px_-10px_rgba(216,90,48,0.8)] transition-all duration-200 hover:-translate-y-0.5"
+            >
               {t("common.buyNow")}
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </button>
+            </a>
             <a
               href="https://discord.gg/cgSzBwTer"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl glass px-6 py-3 text-sm font-semibold text-parchment ring-gold transition-colors duration-200 hover:text-gold-300"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-parchment ring-1 ring-[#f3d6c1] transition-colors duration-200 hover:text-gold-600"
             >
               {t("hero.joinDiscord")}
             </a>
           </motion.div>
+        </div>
 
-          {/* BUY • FAST • TRUSTED */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6, duration: 0.8 }}
-            className="mt-9 font-serif text-sm font-semibold italic tracking-[0.35em] text-gold-500"
-          >
-            BUY&nbsp;&nbsp;•&nbsp;&nbsp;FAST&nbsp;&nbsp;•&nbsp;&nbsp;TRUSTED
-          </motion.p>
-        </Layer>
+        {/* Ảnh fruit bay nhẹ */}
+        <div className="relative mx-auto h-56 w-full max-w-md sm:h-64">
+          <div className="absolute inset-[12%] rounded-full bg-white/60 blur-2xl" />
+          {fruits.map((f, i) => (
+            <motion.img
+              key={f.alt}
+              src={f.src}
+              alt={f.alt}
+              referrerPolicy="no-referrer"
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
+              transition={{
+                opacity: { delay: 0.2 + i * 0.1, duration: 0.5 },
+                scale: { delay: 0.2 + i * 0.1, duration: 0.5 },
+                y: { delay: f.delay, duration: 5, repeat: Infinity, ease: "easeInOut" },
+              }}
+              className={`absolute object-contain drop-shadow-[0_12px_18px_rgba(122,52,20,0.28)] ${f.cls}`}
+            />
+          ))}
+        </div>
       </div>
 
-      {/* ---- Trust strip ---- */}
-      <div className="relative z-20 border-t border-gold-500/10 bg-ink-950/40 backdrop-blur-sm">
-        <div className="mx-auto grid max-w-3xl grid-cols-2 gap-px sm:grid-cols-4">
+      {/* Dải cam kết */}
+      <div className="border-t border-[#f6d3bd] bg-white/70">
+        <div className="mx-auto grid max-w-4xl grid-cols-2 sm:grid-cols-4">
           {trust.map((item) => (
-            <div
-              key={item.key}
-              className="flex items-center justify-center gap-2 px-3 py-4 text-center"
-            >
+            <div key={item.key} className="flex items-center justify-center gap-2 px-3 py-3.5">
               <item.icon className="h-4 w-4 shrink-0 text-gold-400" />
               <span className="text-xs font-semibold text-parchment-dim">{t(item.key)}</span>
             </div>

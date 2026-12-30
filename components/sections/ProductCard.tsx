@@ -18,10 +18,10 @@ const badgeStyles: Record<string, string> = {
 };
 
 const tints = [
-  "from-royal-500/40 to-ink-700",
-  "from-gold-500/40 to-ink-700",
-  "from-royal-400/40 to-ink-700",
-  "from-gold-400/40 to-ink-700",
+  "from-[#ffe1cf] to-[#fff4ea]",
+  "from-[#e8e5fd] to-[#f7f6ff]",
+  "from-[#ffeec2] to-[#fff9ea]",
+  "from-[#d9f3ea] to-[#f2fbf7]",
 ];
 
 export function ProductCard({
@@ -107,12 +107,12 @@ export function ProductCard({
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, delay: (index % 4) * 0.06, ease: [0.22, 1, 0.36, 1] }}
       className={`group relative flex gap-4 overflow-hidden rounded-2xl glass p-3.5 transition-all duration-300 ${
-        out ? "opacity-60" : "hover:-translate-y-1 hover:glow-gold"
+        out ? "opacity-75" : "hover:-translate-y-1 hover:glow-gold"
       }`}
     >
       {/* Artwork tile */}
       <div
-        className={`relative grid h-[88px] w-[88px] shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br ${tint} ring-1 ring-gold-500/15`}
+        className={`relative grid h-[104px] w-[104px] shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br ${tint} ring-1 ring-gold-500/15`}
       >
         {product.image ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -120,7 +120,7 @@ export function ProductCard({
             src={product.image}
             alt={product.name}
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+            className="h-full w-full object-contain p-1.5 transition-transform duration-500 group-hover:scale-110"
           />
         ) : (
           <>
@@ -136,7 +136,7 @@ export function ProductCard({
           </span>
         )}
         {out && (
-          <span className="absolute inset-0 grid place-items-center bg-ink-950/70 text-[10px] font-bold uppercase tracking-widest text-muted">
+          <span className="absolute inset-x-0 bottom-0 grid place-items-center bg-white/85 py-1 text-[9px] font-bold uppercase tracking-widest text-muted">
             {t("common.outOfStock")}
           </span>
         )}
