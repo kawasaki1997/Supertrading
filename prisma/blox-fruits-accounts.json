@@ -1,0 +1,443 @@
+[
+  {
+    "slug": "blox-fruits-god-cdk",
+    "title": "Blox Fruits Account — God + CDK",
+    "order": 2,
+    "products": [
+      {
+        "code": "GODCDK_WESTDRAGON",
+        "name": "God + CDK + West Dragon",
+        "price": 0.0,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/4/40/Dragon_%28West%29_Fruit.png/revision/latest?cb=20241222155217",
+        "order": 0
+      },
+      {
+        "code": "GODCDK_EASTDRAGON",
+        "name": "God + CDK + East Dragon",
+        "price": 0.0,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/4/4b/Dragon_%28East%29_Fruit.png/revision/latest?cb=20241222155214",
+        "order": 1
+      },
+      {
+        "code": "GODCDK_MAGNET",
+        "name": "God + CDK + Magnet",
+        "price": 5.77,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/2/2f/Magnet_Fruit.png/revision/latest?cb=20260905110645",
+        "order": 2
+      },
+      {
+        "code": "GODCDK_KITSUNE",
+        "name": "God + CDK + Kitsune",
+        "price": 3.08,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/6/65/Kitsune_Fruit.png/revision/latest?cb=20241223162956",
+        "order": 3
+      },
+      {
+        "code": "GODCDK_REQUIEMEAGLE",
+        "name": "God + CDK + Requiem Eagle",
+        "price": 1.92,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/5/52/Requiem_Eagle_Fruit.png/revision/latest?cb=20250928001211",
+        "order": 4
+      },
+      {
+        "code": "GODCDK_TIGER",
+        "name": "God + CDK + Tiger",
+        "price": 1.46,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/1/14/Tiger_Fruit.png/revision/latest?cb=20251101005924",
+        "order": 5
+      },
+      {
+        "code": "GODCDK_CONTROL",
+        "name": "God + CDK + Control",
+        "price": 1.42,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/1/19/Control_Fruit.png/revision/latest?cb=20251223165924",
+        "order": 6
+      },
+      {
+        "code": "GODCDK_YETI",
+        "name": "God + CDK + Yeti",
+        "price": 1.42,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/2/2f/Yeti_Fruit.png/revision/latest?cb=20260806232444",
+        "order": 7
+      },
+      {
+        "code": "GODCDK_GAS",
+        "name": "God + CDK + Gas",
+        "price": 1.23,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/e/ed/Gas_Fruit.png/revision/latest?cb=20241223162315",
+        "order": 8
+      },
+      {
+        "code": "GODCDK_DOUGH",
+        "name": "God + CDK + Dough",
+        "price": 1.08,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/0/02/Dough_Fruit.png/revision/latest?cb=20260806235727",
+        "order": 9
+      },
+      {
+        "code": "GODCDK_LIGHTNING",
+        "name": "God + CDK + Lightning",
+        "price": 1.08,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/7/78/Lightning_Fruit.png/revision/latest?cb=20260806235926",
+        "order": 10
+      },
+      {
+        "code": "GODCDK_BUDDHA",
+        "name": "God + CDK + Buddha",
+        "price": 0.85,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/d/df/Buddha_Fruit.png/revision/latest?cb=20231027115325",
+        "order": 11
+      },
+      {
+        "code": "GODCDK_VENOM",
+        "name": "God + CDK + Venom",
+        "price": 0.85,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/d/d2/Venom_Fruit.png/revision/latest?cb=20261224191529",
+        "order": 12
+      },
+      {
+        "code": "GODCDK_MAMMOTH",
+        "name": "God + CDK + Mammoth",
+        "price": 0.85,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/9/95/Mammoth_Fruit.png/revision/latest?cb=20260806235956",
+        "order": 13
+      },
+      {
+        "code": "GODCDK_TREX",
+        "name": "God + CDK + T-Rex",
+        "price": 0.85,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/d/d9/T-Rex_Fruit.png/revision/latest?cb=20231226191220",
+        "order": 14
+      },
+      {
+        "code": "GODCDK_PORTAL",
+        "name": "God + CDK + Portal",
+        "price": 0.85,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/8/8a/Portal_Fruit.png/revision/latest?cb=20231027115746",
+        "order": 15
+      },
+      {
+        "code": "GODCDK_SPIRIT",
+        "name": "God + CDK + Spirit",
+        "price": 0.0,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/6/66/Spirit_Fruit.png/revision/latest?cb=20240304190559",
+        "order": 16
+      },
+      {
+        "code": "GODCDK_SHADOW",
+        "name": "God + CDK + Shadow",
+        "price": 0.81,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/5/58/Shadow_Fruit.png/revision/latest?cb=20241229033053",
+        "order": 17
+      },
+      {
+        "code": "GODCDK_GRAVITY",
+        "name": "God + CDK + Gravity",
+        "price": 0.0,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/5/5f/Gravity_Fruit.png/revision/latest?cb=20250418030958",
+        "order": 18
+      },
+      {
+        "code": "GODCDK_NOFRUIT",
+        "name": "God + CDK · No Fruit",
+        "price": 0.0,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/7/74/Cursed_Dual_Katana.png/revision/latest?cb=20241223032242",
+        "order": 19
+      }
+    ]
+  },
+  {
+    "slug": "blox-fruits-god",
+    "title": "Blox Fruits Account — God + Fruit",
+    "order": 3,
+    "products": [
+      {
+        "code": "GOD_WESTDRAGON",
+        "name": "God + West Dragon",
+        "price": 12.31,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/4/40/Dragon_%28West%29_Fruit.png/revision/latest?cb=20241222155217",
+        "order": 0
+      },
+      {
+        "code": "GOD_EASTDRAGON",
+        "name": "God + East Dragon",
+        "price": 11.15,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/4/4b/Dragon_%28East%29_Fruit.png/revision/latest?cb=20241222155214",
+        "order": 1
+      },
+      {
+        "code": "GOD_MAGNET",
+        "name": "God + Magnet",
+        "price": 5.38,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/2/2f/Magnet_Fruit.png/revision/latest?cb=20260905110645",
+        "order": 2
+      },
+      {
+        "code": "GOD_KITSUNE",
+        "name": "God + Kitsune",
+        "price": 2.69,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/6/65/Kitsune_Fruit.png/revision/latest?cb=20241223162956",
+        "order": 3
+      },
+      {
+        "code": "GOD_REQUIEMEAGLE",
+        "name": "God + Requiem Eagle",
+        "price": 1.54,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/5/52/Requiem_Eagle_Fruit.png/revision/latest?cb=20250928001211",
+        "order": 4
+      },
+      {
+        "code": "GOD_TIGER",
+        "name": "God + Tiger",
+        "price": 1.08,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/1/14/Tiger_Fruit.png/revision/latest?cb=20251101005924",
+        "order": 5
+      },
+      {
+        "code": "GOD_CONTROL",
+        "name": "God + Control",
+        "price": 1.04,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/1/19/Control_Fruit.png/revision/latest?cb=20251223165924",
+        "order": 6
+      },
+      {
+        "code": "GOD_YETI",
+        "name": "God + Yeti",
+        "price": 1.04,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/2/2f/Yeti_Fruit.png/revision/latest?cb=20260806232444",
+        "order": 7
+      },
+      {
+        "code": "GOD_GAS",
+        "name": "God + Gas",
+        "price": 0.85,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/e/ed/Gas_Fruit.png/revision/latest?cb=20241223162315",
+        "order": 8
+      },
+      {
+        "code": "GOD_DOUGH",
+        "name": "God + Dough",
+        "price": 0.69,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/0/02/Dough_Fruit.png/revision/latest?cb=20260806235727",
+        "order": 9
+      },
+      {
+        "code": "GOD_LIGHTNING",
+        "name": "God + Lightning",
+        "price": 0.69,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/7/78/Lightning_Fruit.png/revision/latest?cb=20260806235926",
+        "order": 10
+      },
+      {
+        "code": "GOD_BUDDHA",
+        "name": "God + Buddha",
+        "price": 0.46,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/d/df/Buddha_Fruit.png/revision/latest?cb=20231027115325",
+        "order": 11
+      },
+      {
+        "code": "GOD_VENOM",
+        "name": "God + Venom",
+        "price": 0.46,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/d/d2/Venom_Fruit.png/revision/latest?cb=20261224191529",
+        "order": 12
+      },
+      {
+        "code": "GOD_MAMMOTH",
+        "name": "God + Mammoth",
+        "price": 0.46,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/9/95/Mammoth_Fruit.png/revision/latest?cb=20260806235956",
+        "order": 13
+      },
+      {
+        "code": "GOD_TREX",
+        "name": "God + T-Rex",
+        "price": 0.46,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/d/d9/T-Rex_Fruit.png/revision/latest?cb=20231226191220",
+        "order": 14
+      },
+      {
+        "code": "GOD_PORTAL",
+        "name": "God + Portal",
+        "price": 0.46,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/8/8a/Portal_Fruit.png/revision/latest?cb=20231027115746",
+        "order": 15
+      },
+      {
+        "code": "GOD_SPIRIT",
+        "name": "God + Spirit",
+        "price": 0.42,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/6/66/Spirit_Fruit.png/revision/latest?cb=20240304190559",
+        "order": 16
+      },
+      {
+        "code": "GOD_SHADOW",
+        "name": "God + Shadow",
+        "price": 0.42,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/5/58/Shadow_Fruit.png/revision/latest?cb=20241229033053",
+        "order": 17
+      },
+      {
+        "code": "GOD_GRAVITY",
+        "name": "God + Gravity",
+        "price": 0.42,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/5/5f/Gravity_Fruit.png/revision/latest?cb=20250418030958",
+        "order": 18
+      },
+      {
+        "code": "GOD_NOFRUIT",
+        "name": "God · No Fruit",
+        "price": 0.38,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/4/41/Godhuman.png/revision/latest?cb=20220913103851",
+        "order": 19
+      }
+    ]
+  },
+  {
+    "slug": "blox-fruits-no-god",
+    "title": "Blox Fruits Account — No God + Fruit",
+    "order": 4,
+    "products": [
+      {
+        "code": "NOGOD_WESTDRAGON",
+        "name": "No God + West Dragon",
+        "price": 11.92,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/4/40/Dragon_%28West%29_Fruit.png/revision/latest?cb=20241222155217",
+        "order": 0
+      },
+      {
+        "code": "NOGOD_EASTDRAGON",
+        "name": "No God + East Dragon",
+        "price": 10.77,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/4/4b/Dragon_%28East%29_Fruit.png/revision/latest?cb=20241222155214",
+        "order": 1
+      },
+      {
+        "code": "NOGOD_MAGNET",
+        "name": "No God + Magnet",
+        "price": 5.0,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/2/2f/Magnet_Fruit.png/revision/latest?cb=20260905110645",
+        "order": 2
+      },
+      {
+        "code": "NOGOD_KITSUNE",
+        "name": "No God + Kitsune",
+        "price": 2.31,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/6/65/Kitsune_Fruit.png/revision/latest?cb=20241223162956",
+        "order": 3
+      },
+      {
+        "code": "NOGOD_REQUIEMEAGLE",
+        "name": "No God + Requiem Eagle",
+        "price": 1.15,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/5/52/Requiem_Eagle_Fruit.png/revision/latest?cb=20250928001211",
+        "order": 4
+      },
+      {
+        "code": "NOGOD_TIGER",
+        "name": "No God + Tiger",
+        "price": 0.69,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/1/14/Tiger_Fruit.png/revision/latest?cb=20251101005924",
+        "order": 5
+      },
+      {
+        "code": "NOGOD_CONTROL",
+        "name": "No God + Control",
+        "price": 0.65,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/1/19/Control_Fruit.png/revision/latest?cb=20251223165924",
+        "order": 6
+      },
+      {
+        "code": "NOGOD_YETI",
+        "name": "No God + Yeti",
+        "price": 0.65,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/2/2f/Yeti_Fruit.png/revision/latest?cb=20260806232444",
+        "order": 7
+      },
+      {
+        "code": "NOGOD_GAS",
+        "name": "No God + Gas",
+        "price": 0.46,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/e/ed/Gas_Fruit.png/revision/latest?cb=20241223162315",
+        "order": 8
+      },
+      {
+        "code": "NOGOD_DOUGH",
+        "name": "No God + Dough",
+        "price": 0.31,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/0/02/Dough_Fruit.png/revision/latest?cb=20260806235727",
+        "order": 9
+      },
+      {
+        "code": "NOGOD_LIGHTNING",
+        "name": "No God + Lightning",
+        "price": 0.31,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/7/78/Lightning_Fruit.png/revision/latest?cb=20260806235926",
+        "order": 10
+      },
+      {
+        "code": "NOGOD_BUDDHA",
+        "name": "No God + Buddha",
+        "price": 0.08,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/d/df/Buddha_Fruit.png/revision/latest?cb=20231027115325",
+        "order": 11
+      },
+      {
+        "code": "NOGOD_VENOM",
+        "name": "No God + Venom",
+        "price": 0.08,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/d/d2/Venom_Fruit.png/revision/latest?cb=20261224191529",
+        "order": 12
+      },
+      {
+        "code": "NOGOD_MAMMOTH",
+        "name": "No God + Mammoth",
+        "price": 0.08,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/9/95/Mammoth_Fruit.png/revision/latest?cb=20260806235956",
+        "order": 13
+      },
+      {
+        "code": "NOGOD_TREX",
+        "name": "No God + T-Rex",
+        "price": 0.08,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/d/d9/T-Rex_Fruit.png/revision/latest?cb=20231226191220",
+        "order": 14
+      },
+      {
+        "code": "NOGOD_PORTAL",
+        "name": "No God + Portal",
+        "price": 0.08,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/8/8a/Portal_Fruit.png/revision/latest?cb=20231027115746",
+        "order": 15
+      },
+      {
+        "code": "NOGOD_SPIRIT",
+        "name": "No God + Spirit",
+        "price": 0.04,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/6/66/Spirit_Fruit.png/revision/latest?cb=20240304190559",
+        "order": 16
+      },
+      {
+        "code": "NOGOD_SHADOW",
+        "name": "No God + Shadow",
+        "price": 0.04,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/5/58/Shadow_Fruit.png/revision/latest?cb=20241229033053",
+        "order": 17
+      },
+      {
+        "code": "NOGOD_GRAVITY",
+        "name": "No God + Gravity",
+        "price": 0.04,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/5/5f/Gravity_Fruit.png/revision/latest?cb=20250418030958",
+        "order": 18
+      },
+      {
+        "code": "NOGOD_NOFRUIT",
+        "name": "No God · No Fruit",
+        "price": 0.0,
+        "image": "https://static.wikia.nocookie.net/roblox-blox-piece/images/2/26/BloxFruitsLogo.png/revision/latest?cb=20231218220728",
+        "order": 19
+      }
+    ]
+  }
+]

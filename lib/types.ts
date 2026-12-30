@@ -8,6 +8,7 @@ export type UIProduct = {
   badge: string | null;
   image: string | null;
   deliveryType: string; // AUTO | MANUAL
+  promo?: string | null; // vd "Buy 100+ get 10% off" (chỉ hiển thị)
 };
 
 export type SessionUser = {

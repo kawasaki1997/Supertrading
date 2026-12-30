@@ -31,7 +31,7 @@ export async function buyProductAction(
   if (!me) redirect("/dang-nhap");
 
   const product = await prisma.product.findUnique({ where: { id: productId } });
-  if (!product || !product.active) return { ok: false, error: "unavailable" };
+  if (!product || !product.active || !(product.price > 0)) return { ok: false, error: "unavailable" };
   if (product.stock <= 0) return { ok: false, error: "stock" };
 
   // Số lượng: tối thiểu 1, tối đa tồn kho hiện có.

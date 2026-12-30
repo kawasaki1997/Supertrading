@@ -42,7 +42,9 @@ export function ProductCard({
   const [gameUsername, setGameUsername] = useState("");
   const [gameNote, setGameNote] = useState("");
   const [qty, setQty] = useState(1);
-  const out = product.stock === 0;
+  // Giá 0 = chưa có giá → hiện "Liên hệ", không cho mua.
+  const contact = !(product.price > 0);
+  const out = product.stock === 0 || contact;
   const manual = product.deliveryType === "MANUAL";
   const tint = tints[index % tints.length];
 
@@ -117,6 +119,7 @@ export function ProductCard({
           <img
             src={product.image}
             alt={product.name}
+            referrerPolicy="no-referrer"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
         ) : (
@@ -161,6 +164,11 @@ export function ProductCard({
           <span className="rounded-full bg-ink-700/60 px-2 py-0.5 text-muted">
             {t("common.soldCount")} {product.sold}
           </span>
+          {product.promo && (
+            <span className="rounded-full bg-gold-500/12 px-2 py-0.5 font-medium text-gold-300 ring-1 ring-gold-500/30">
+              {product.promo}
+            </span>
+          )}
           {manual && (
             <span className="inline-flex items-center gap-1 rounded-full bg-royal-500/15 px-2 py-0.5 font-medium text-royal-300 ring-1 ring-royal-400/25">
               <Hand className="h-3 w-3" /> {t("product.manualBadge")}
@@ -213,7 +221,7 @@ export function ProductCard({
                 </span>
               )}
               <span className="font-display text-xl font-bold tracking-wide text-gold-grad">
-                ${formatPrice(product.price)}
+                {contact ? t("common.contact") : `$${formatPrice(product.price)}`}
               </span>
             </div>
 

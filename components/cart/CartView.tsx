@@ -88,7 +88,7 @@ export function CartView({
             <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-royal-500/30 to-ink-700 ring-1 ring-gold-500/15">
               {l.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={l.image} alt={l.name} className="h-full w-full object-cover" />
+                <img src={l.image} alt={l.name} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
               ) : (
                 <Gem className="h-7 w-7 text-parchment/80" />
               )}

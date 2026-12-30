@@ -130,7 +130,7 @@ export function AdminDashboard({ categories }: { categories: AdminCategory[] }) 
                     <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-lg bg-ink-800 ring-1 ring-gold-500/15">
                       {p.image ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={p.image} alt={p.name} className="h-full w-full object-cover" />
+                        <img src={p.image} alt={p.name} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
                       ) : (
                         <ImageIcon className="h-5 w-5 text-muted" />
                       )}
@@ -410,6 +410,7 @@ export function AdminDashboard({ categories }: { categories: AdminCategory[] }) 
                 <img
                   src={productModal.product.image}
                   alt=""
+                  referrerPolicy="no-referrer"
                   className="mb-2 h-20 w-20 rounded-lg object-cover ring-1 ring-gold-500/15"
                 />
               )}

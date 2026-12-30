@@ -23,7 +23,7 @@ export async function addToCartAction(
   if (!me) redirect("/dang-nhap");
 
   const product = await prisma.product.findUnique({ where: { id: productId } });
-  if (!product || !product.active || product.stock <= 0) {
+  if (!product || !product.active || product.stock <= 0 || !(product.price > 0)) {
     return { ok: false, error: "unavailable" };
   }
 
@@ -85,7 +85,7 @@ export async function checkoutAction(
   if (items.length === 0) return { ok: false, error: "empty" };
 
   for (const it of items) {
-    if (!it.product.active || it.product.stock < it.qty) {
+    if (!it.product.active || !(it.product.price > 0) || it.product.stock < it.qty) {
       return { ok: false, error: "stock" };
     }
   }
