@@ -169,6 +169,12 @@ body {
   to { transform: rotate(360deg); }
 }
 
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 40s linear infinite; }
+
 .animate-float { animation: floatY 6s var(--ease-lux) infinite; }
 .animate-aurora { animation: auroraShift 18s ease-in-out infinite; }
 .animate-pulse-dot { animation: pulseDot 2.4s ease-in-out infinite; }
