@@ -58,10 +58,6 @@ export default async function LoginPage({
           </button>
         </form>
 
-        <p className="mt-4 text-center text-[11px] text-muted">
-          Mật khẩu mặc định: <span className="text-parchment-dim">admin123</span>{" "}
-          — đổi trong file <span className="text-parchment-dim">.env</span>
-        </p>
       </div>
     </div>
   );

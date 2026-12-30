@@ -2,6 +2,37 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma, withRetry } from "@/lib/db";
 import { createNotification } from "@/lib/notify";
 import { revalidatePath } from "next/cache";
+import { timingSafeEqual } from "crypto";
+
+function safeEqual(a: string, b: string): boolean {
+  const x = Buffer.from(a);
+  const y = Buffer.from(b);
+  return x.length === y.length && timingSafeEqual(x, y);
+}
+
+/**
+ * Header Authorization phải là "Apikey <key>" (hoặc "Bearer <key>"), với key khớp
+ * SEPAY_SECRET hoặc SEPAY_API_KEY (Vercel đang có cả hai biến).
+ */
+function verifySepayAuth(req: NextRequest): boolean {
+  const keys = [process.env.SEPAY_SECRET, process.env.SEPAY_API_KEY]
+    .map((k) => (k ?? "").trim())
+    .filter(Boolean);
+  if (keys.length === 0) {
+    console.error("[SePay] Chưa cấu hình SEPAY_SECRET / SEPAY_API_KEY — từ chối mọi webhook.");
+    return false;
+  }
+  const auth = (req.headers.get("authorization") ?? "").trim();
+  const m = auth.match(/^(?:apikey|bearer)\s+(.+)$/i);
+  if (!m) {
+    console.warn("[SePay] Webhook thiếu header Authorization: Apikey …");
+    return false;
+  }
+  const given = m[1].trim();
+  const ok = keys.some((k) => safeEqual(given, k));
+  if (!ok) console.warn("[SePay] Sai API Key — kiểm tra khóa trong SePay khớp SEPAY_SECRET trên Vercel.");
+  return ok;
+}
 
 /**
  * Webhook SePay — nhận thông báo chuyển khoản ngân hàng VN,
@@ -24,12 +55,13 @@ import { revalidatePath } from "next/cache";
  * }
  */
 export async function POST(req: NextRequest) {
-  // SePay không hỗ trợ custom headers trong giao diện web,
-  // nên bỏ check Authorization. Thay vào đó validate chặt:
-  // - Chỉ nhận giao dịch IN
-  // - Mã lệnh đúng format NAP...
-  // - Số tiền khớp
-  // - txHash không trùng (chống replay)
+  // BẮT BUỘC xác thực: nếu không, ai cũng có thể tự POST giả "đã chuyển khoản"
+  // cho lệnh nạp của mình và được cộng tiền mà không trả đồng nào.
+  // SePay → Webhooks → Kiểu chứng thực "API Key" sẽ gửi header:
+  //   Authorization: Apikey <SEPAY_API_KEY>
+  if (!verifySepayAuth(req)) {
+    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  }
 
   let body;
   try {
@@ -106,22 +138,28 @@ export async function POST(req: NextRequest) {
 
   // Cộng tiền
   try {
-    await withRetry(() =>
-      prisma.$transaction([
-        prisma.depositOrder.update({
-          where: { id: order.id },
+    // Điều kiện status=PENDING trong cùng transaction → SePay gửi lại webhook cũng không cộng 2 lần.
+    const credited = await withRetry(() =>
+      prisma.$transaction(async (tx) => {
+        const res = await tx.depositOrder.updateMany({
+          where: { id: order.id, status: "PENDING" },
           data: {
             status: "COMPLETED",
             confirmedAt: new Date(),
             txHash: txHash || undefined,
           },
-        }),
-        prisma.user.update({
+        });
+        if (res.count === 0) return false;
+        await tx.user.update({
           where: { id: order.userId },
           data: { balance: { increment: order.amountUsd } },
-        }),
-      ])
+        });
+        return true;
+      })
     );
+    if (!credited) {
+      return NextResponse.json({ ok: true, message: "order already processed" });
+    }
   } catch (err) {
     console.error(`[SePay] ${orderCode}: cộng tiền lỗi`, err);
     return NextResponse.json({ error: "database error" }, { status: 500 });

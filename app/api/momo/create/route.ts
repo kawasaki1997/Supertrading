@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { createMoMoPayment } from "@/lib/momo";
+import { getCurrentUser } from "@/lib/session";
 
 export async function POST(req: NextRequest) {
+  const me = await getCurrentUser();
+  if (!me) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+
   try {
     const { depositId } = await req.json();
 
@@ -15,6 +19,11 @@ export async function POST(req: NextRequest) {
     });
 
     if (!deposit) {
+      return NextResponse.json({ error: "Deposit not found" }, { status: 404 });
+    }
+
+    // Chỉ chủ lệnh nạp mới được tạo link thanh toán cho lệnh đó.
+    if (deposit.userId !== me.id) {
       return NextResponse.json({ error: "Deposit not found" }, { status: 404 });
     }
 

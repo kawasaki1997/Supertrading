@@ -28,7 +28,7 @@ export function DepositApproval({ deposits }: { deposits: Deposit[] }) {
     const res = await fetch("/api/admin/deposits/approve", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ depositId: deposit.id, userId: deposit.userId }),
+      body: JSON.stringify({ depositId: deposit.id }),
     });
     if (res.ok) {
       setList((prev) => prev.filter((d) => d.id !== deposit.id));

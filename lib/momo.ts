@@ -64,8 +64,25 @@ export async function createMoMoPayment(req: MoMoPaymentRequest) {
   return await response.json();
 }
 
-export function verifyMoMoSignature(data: Record<string, string>): boolean {
-  const { signature, ...rest } = data;
-  const expectedSignature = generateMoMoSignature(rest);
-  return signature === expectedSignature;
+/**
+ * Xác thực chữ ký IPN của MoMo (API v2). Chuỗi ký gồm đúng các trường MoMo quy định,
+ * theo thứ tự a→z, kèm accessKey của mình (không nằm trong body).
+ * Chưa cấu hình SECRET_KEY → luôn từ chối (nếu không, kẻ xấu ký bằng khóa rỗng là qua).
+ */
+export function verifyMoMoSignature(data: Record<string, unknown>): boolean {
+  const { SECRET_KEY, ACCESS_KEY } = MOMO_CONFIG;
+  if (!SECRET_KEY || !ACCESS_KEY) return false;
+
+  const s = (k: string) => (data[k] === undefined || data[k] === null ? "" : String(data[k]));
+  const raw =
+    `accessKey=${ACCESS_KEY}&amount=${s("amount")}&extraData=${s("extraData")}` +
+    `&message=${s("message")}&orderId=${s("orderId")}&orderInfo=${s("orderInfo")}` +
+    `&orderType=${s("orderType")}&partnerCode=${s("partnerCode")}&payType=${s("payType")}` +
+    `&requestId=${s("requestId")}&responseTime=${s("responseTime")}&resultCode=${s("resultCode")}` +
+    `&transId=${s("transId")}`;
+
+  const expected = crypto.createHmac("sha256", SECRET_KEY).update(raw).digest("hex");
+  const given = Buffer.from(s("signature"));
+  const want = Buffer.from(expected);
+  return given.length === want.length && crypto.timingSafeEqual(given, want);
 }

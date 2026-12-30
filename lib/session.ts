@@ -14,6 +14,7 @@ export async function createUserSession(userId: string): Promise<void> {
   jar.set(USER_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
     path: "/",
     expires: expiresAt,
   });

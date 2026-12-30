@@ -13,6 +13,8 @@ function genCode() {
 
 export type CartResult = { ok: boolean; error?: string; count?: number };
 
+class CheckoutError extends Error {}
+
 export async function addToCartAction(
   productId: string,
   qty: number = 1,
@@ -100,8 +102,14 @@ export async function checkoutAction(
   const user = await prisma.user.findUnique({ where: { id: me.id } });
   if (!user || user.balance < total) return { ok: false, error: "balance" };
 
+  try {
   await prisma.$transaction(async (tx) => {
-    await tx.user.update({ where: { id: me.id }, data: { balance: { decrement: total } } });
+    // Trừ tiền CÓ ĐIỀU KIỆN số dư đủ — chặn thanh toán nhiều lần cùng lúc làm số dư âm.
+    const paid = await tx.user.updateMany({
+      where: { id: me.id, balance: { gte: total } },
+      data: { balance: { decrement: total } },
+    });
+    if (paid.count === 0) throw new CheckoutError("balance");
 
     for (const it of items) {
       const manual = it.product.deliveryType === "MANUAL";
@@ -133,19 +141,25 @@ export async function checkoutAction(
         },
       });
       if (stock.length) {
-        await tx.stockItem.updateMany({
-          where: { id: { in: stock.map((s) => s.id) } },
+        const taken = await tx.stockItem.updateMany({
+          where: { id: { in: stock.map((s) => s.id) }, status: "AVAILABLE" },
           data: { status: "SOLD", orderId: order.id },
         });
+        if (taken.count !== stock.length) throw new CheckoutError("stock");
       }
-      await tx.product.update({
-        where: { id: it.productId },
+      const dec = await tx.product.updateMany({
+        where: { id: it.productId, stock: { gte: it.qty } },
         data: { stock: { decrement: it.qty }, sold: { increment: it.qty } },
       });
+      if (dec.count === 0) throw new CheckoutError("stock");
     }
 
     await tx.cartItem.deleteMany({ where: { userId: me.id } });
   });
+  } catch (err) {
+    if (err instanceof CheckoutError) return { ok: false, error: err.message };
+    throw err;
+  }
 
   await createNotification({
     userId: me.id,

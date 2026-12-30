@@ -11,6 +11,8 @@ export type BuyResult =
   | { ok: true; code: string }
   | { ok: false; error: "unavailable" | "stock" | "balance" | "username" | "insufficient_stock" };
 
+class BuyError extends Error {}
+
 export type BuyExtra = { gameUsername?: string; gameNote?: string; qty?: number };
 
 function genCode() {
@@ -59,8 +61,15 @@ export async function buyProductAction(
 
       // CRITICAL: Đơn AUTO phải có đủ items trong kho, không thì báo lỗi hết hàng
       if (!manual && items.length < qty) {
-        throw new Error("INSUFFICIENT_STOCK");
+        throw new BuyError("insufficient_stock");
       }
+
+      // Trừ tiền CÓ ĐIỀU KIỆN số dư đủ — chặn bấm nhiều lần cùng lúc làm số dư âm.
+      const paid = await tx.user.updateMany({
+        where: { id: user.id, balance: { gte: total } },
+        data: { balance: { decrement: total } },
+      });
+      if (paid.count === 0) throw new BuyError("balance");
 
       const delivered = items.map((s) => s.content).join("\n") || null;
 
@@ -82,12 +91,13 @@ export async function buyProductAction(
         },
       });
       if (items.length) {
-        await tx.stockItem.updateMany({
-          where: { id: { in: items.map((i) => i.id) } },
+        // Chỉ lấy item còn AVAILABLE — 2 đơn cùng lúc không thể nhận trùng 1 tài khoản.
+        const taken = await tx.stockItem.updateMany({
+          where: { id: { in: items.map((i) => i.id) }, status: "AVAILABLE" },
           data: { status: "SOLD", orderId: order.id },
         });
+        if (taken.count !== items.length) throw new BuyError("insufficient_stock");
       }
-      await tx.user.update({ where: { id: user.id }, data: { balance: { decrement: total } } });
 
       // Nếu sản phẩm bật autoSyncStock, tính lại stock từ StockItem AVAILABLE
       // Nếu không, trừ thủ công như cũ
@@ -100,15 +110,16 @@ export async function buyProductAction(
           data: { stock: availableCount, sold: { increment: qty } },
         });
       } else {
-        await tx.product.update({
-          where: { id: product.id },
+        const dec = await tx.product.updateMany({
+          where: { id: product.id, stock: { gte: qty } },
           data: { stock: { decrement: qty }, sold: { increment: qty } },
         });
+        if (dec.count === 0) throw new BuyError("stock");
       }
     });
   } catch (err) {
-    if (err instanceof Error && err.message === "INSUFFICIENT_STOCK") {
-      return { ok: false, error: "insufficient_stock" };
+    if (err instanceof BuyError) {
+      return { ok: false, error: err.message as "balance" | "stock" | "insufficient_stock" };
     }
     throw err;
   }

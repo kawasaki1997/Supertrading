@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { settleDepositOrder } from "@/lib/deposit-actions";
+import { settleDepositOrder } from "@/lib/deposit-settle";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60; // Vercel: cho phép chạy tới 60s
