@@ -220,9 +220,15 @@ export function ProductCard({
                   ${formatPrice(product.oldPrice)}
                 </span>
               )}
-              <span className="font-display text-xl font-bold tracking-wide text-gold-grad">
-                {contact ? t("common.contact") : `$${formatPrice(product.price)}`}
-              </span>
+              {contact ? (
+                <span className="whitespace-nowrap text-sm font-bold text-gold-600">
+                  {t("common.contact")}
+                </span>
+              ) : (
+                <span className="font-display text-xl font-bold tracking-wide text-gold-grad">
+                  ${formatPrice(product.price)}
+                </span>
+              )}
             </div>
 
             <div className="flex items-center gap-1.5">

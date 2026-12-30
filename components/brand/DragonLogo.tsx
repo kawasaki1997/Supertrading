@@ -78,7 +78,7 @@ export function Brand({
   return (
     <a href={href} className={`group flex items-center gap-3 ${className}`}>
       <span
-        className={`relative grid ${badge} shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-royal-700 via-ink-700 to-ink-800 ring-gold`}
+        className={`relative grid ${badge} shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-[#2f7fd6] to-[#0c447c] shadow-[0_6px_14px_-6px_rgba(24,95,165,0.7)]`}
       >
         <DragonMark className="h-[72%] w-[72%] drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] transition-transform duration-500 group-hover:scale-110" />
         <span className="absolute -inset-px rounded-xl opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-100 group-hover:[box-shadow:0_0_22px_4px_var(--color-gold-500)]" />
