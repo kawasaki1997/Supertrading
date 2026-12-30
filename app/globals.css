@@ -4,24 +4,24 @@
    LouK Store — Design Tokens (dark luxury, gold + muted purple)
    ============================================================ */
 @theme {
-  /* DEMO B — Kem + cam san hô (nền sáng). Tên token giữ nguyên để không phải sửa component:
-     "ink" giờ là các lớp nền sáng (950 = nền trang), "gold" là cam san hô, "parchment" là chữ tối. */
-  --color-ink-950: #fff7ec;
-  --color-ink-900: #fff2e2;
+  /* DEMO A — Trắng + xanh dương (nền sáng). Tên token giữ nguyên để không phải sửa component:
+     "ink" giờ là các lớp nền sáng (950 = nền trang), "gold" là xanh dương, "parchment" là chữ tối. */
+  --color-ink-950: #f5f8fd;
+  --color-ink-900: #edf2fa;
   --color-ink-850: #ffffff;
-  --color-ink-800: #fffaf4;
-  --color-ink-700: #fdecdc;
-  --color-ink-600: #f3d6c1;
-  --color-ink-500: #e7c1a6;
+  --color-ink-800: #f7f9fd;
+  --color-ink-700: #e6eef9;
+  --color-ink-600: #cfdcef;
+  --color-ink-500: #b3c6e2;
 
-  /* Coral — accent chính */
-  --color-gold-200: #f08a5f;
-  --color-gold-300: #e5653a;
-  --color-gold-400: #d85a30;
-  --color-gold-500: #e0703f;
-  --color-gold-600: #b9441c;
-  --color-gold-700: #993c1d;
-  --color-gold-800: #fbd9c7;
+  /* Blue — accent chính */
+  --color-gold-200: #3d8fe0;
+  --color-gold-300: #2f7fd6;
+  --color-gold-400: #1f6fc4;
+  --color-gold-500: #2b78cc;
+  --color-gold-600: #185fa5;
+  --color-gold-700: #0c447c;
+  --color-gold-800: #d6e7fa;
 
   /* Violet phụ (badge, nhấn) */
   --color-royal-300: #3c3489;
@@ -32,9 +32,9 @@
   --color-royal-800: #eeedfe;
 
   /* Text */
-  --color-parchment: #3a1a0e;
-  --color-parchment-dim: #6b4434;
-  --color-muted: #9a7464;
+  --color-parchment: #0f2340;
+  --color-parchment-dim: #44546d;
+  --color-muted: #7a879b;
 
   /* Status */
   --color-emerald-soft: #0f8a5f;
@@ -68,7 +68,7 @@ body {
   text-rendering: optimizeLegibility;
   background-image:
     radial-gradient(1200px 600px at 85% -10%, color-mix(in srgb, var(--color-gold-800) 70%, transparent), transparent 60%),
-    radial-gradient(900px 500px at -10% 10%, color-mix(in srgb, #ffe6a8 45%, transparent), transparent 55%),
+    radial-gradient(900px 500px at -10% 10%, color-mix(in srgb, #dff3ee 55%, transparent), transparent 55%),
     radial-gradient(700px 700px at 50% 120%, color-mix(in srgb, var(--color-royal-800) 60%, transparent), transparent 60%);
   background-attachment: fixed;
 }
@@ -91,7 +91,7 @@ body {
 @layer utilities {
   /* Chữ gradient cam san hô */
   .text-gold-grad {
-    background: linear-gradient(180deg, #f2774a 0%, var(--color-gold-400) 50%, var(--color-gold-600) 100%);
+    background: linear-gradient(180deg, #3d8fe0 0%, var(--color-gold-400) 50%, var(--color-gold-600) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -100,14 +100,14 @@ body {
   /* Thẻ trắng nổi nhẹ (thay cho kính mờ trên nền tối) */
   .glass {
     background: #ffffff;
-    border: 1px solid #f6dfcf;
-    box-shadow: 0 1px 2px rgba(122, 52, 20, 0.06), 0 6px 18px -10px rgba(122, 52, 20, 0.18);
+    border: 1px solid #e1e9f5;
+    box-shadow: 0 1px 2px rgba(15, 35, 64, 0.05), 0 6px 18px -10px rgba(15, 35, 64, 0.16);
   }
 
   .glass-strong {
     background: #ffffff;
-    border: 1px solid #f3d6c1;
-    box-shadow: 0 20px 50px -16px rgba(122, 52, 20, 0.35);
+    border: 1px solid #d5e1f1;
+    box-shadow: 0 20px 50px -16px rgba(15, 35, 64, 0.3);
   }
 
   .ring-gold {
@@ -121,7 +121,7 @@ body {
   }
 
   .glow-royal {
-    box-shadow: 0 18px 50px -20px rgba(216, 90, 48, 0.35);
+    box-shadow: 0 18px 50px -20px rgba(24, 95, 165, 0.3);
   }
 
   /* Thin top divider line in gold */

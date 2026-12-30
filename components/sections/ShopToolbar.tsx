@@ -42,7 +42,7 @@ export function ShopToolbar({
               onClick={() => setActive(c.id)}
               className={`shrink-0 cursor-pointer rounded-xl px-4 py-2.5 text-sm font-bold tracking-wide transition-all duration-200 ${
                 isActive
-                  ? "bg-gradient-to-r from-gold-300 to-gold-600 text-white shadow-[0_8px_18px_-8px_rgba(216,90,48,0.8)]"
+                  ? "bg-gradient-to-r from-gold-300 to-gold-600 text-white shadow-[0_8px_18px_-8px_rgba(24,95,165,0.7)]"
                   : "bg-ink-800/60 text-parchment-dim ring-1 ring-gold-500/12 hover:text-parchment"
               }`}
             >

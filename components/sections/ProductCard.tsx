@@ -18,9 +18,9 @@ const badgeStyles: Record<string, string> = {
 };
 
 const tints = [
-  "from-[#ffe1cf] to-[#fff4ea]",
+  "from-[#e3efff] to-[#f5f9ff]",
   "from-[#e8e5fd] to-[#f7f6ff]",
-  "from-[#ffeec2] to-[#fff9ea]",
+  "from-[#fff3d6] to-[#fffaf0]",
   "from-[#d9f3ea] to-[#f2fbf7]",
 ];
 
