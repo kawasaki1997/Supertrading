@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Wallet, Info, History } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/session";
-import { DEPOSIT_METHODS, statusLabel } from "@/lib/deposit-config";
+import { DEPOSIT_METHODS, ENABLED_DEPOSIT_METHODS, statusLabel } from "@/lib/deposit-config";
 import { DepositForm } from "@/components/deposit/DepositForm";
 import { getT } from "@/lib/i18n";
 
@@ -31,7 +31,7 @@ export default async function DepositPage() {
   if (!user) redirect("/dang-nhap");
 
   const t = await getT();
-  const methods = Object.values(DEPOSIT_METHODS).map((m) => ({
+  const methods = ENABLED_DEPOSIT_METHODS.map((k) => DEPOSIT_METHODS[k]).map((m) => ({
     key: m.key,
     label: m.label,
     network: m.network,

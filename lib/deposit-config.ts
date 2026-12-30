@@ -105,8 +105,14 @@ export const DEPOSIT_METHODS: Record<DepositMethodKey, DepositMethod> = {
 
 export const QUICK_AMOUNTS = [5, 10, 20, 50, 100];
 
+/**
+ * Phương thức nạp đang MỞ cho khách. Muốn mở lại LTC / ngân hàng / MoMo thì thêm vào đây.
+ * (Tạm ngưng LTC, BANK, MOMO — chỉ nhận USDT BEP-20.)
+ */
+export const ENABLED_DEPOSIT_METHODS: DepositMethodKey[] = ["USDT_BEP20"];
+
 export function isValidMethod(k: string): k is DepositMethodKey {
-  return k === "USDT_BEP20" || k === "LTC" || k === "BANK" || k === "MOMO";
+  return (ENABLED_DEPOSIT_METHODS as string[]).includes(k);
 }
 
 export function statusLabel(status: string) {

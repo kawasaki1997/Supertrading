@@ -1,13 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { AUTH_COOKIE } from "@/lib/auth";
+import { adminSessionToken } from "@/lib/admin-session";
 
 // Next.js 16: the old `middleware.ts` convention is now `proxy.ts`.
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  const valid =
-    !!process.env.AUTH_TOKEN &&
-    request.cookies.get(AUTH_COOKIE)?.value === process.env.AUTH_TOKEN;
+  const expected = await adminSessionToken();
+  const valid = !!expected && request.cookies.get(AUTH_COOKIE)?.value === expected;
 
   // Admin API: trả 401 thay vì chuyển hướng (các route vẫn tự kiểm tra lần nữa).
   if (pathname.startsWith("/api/admin")) {
