@@ -8,6 +8,7 @@ export type UIProduct = {
   badge: string | null;
   image: string | null;
   deliveryType: string; // AUTO | MANUAL
+  note?: string | null; // chú thích nhỏ dưới tên, vd "Max level 2800"
   promo?: string | null; // vd "Buy 100+ get 10% off" (chỉ hiển thị)
 };
 

@@ -147,6 +147,9 @@ export function ProductCard({
         <h3 className="truncate font-serif text-lg font-semibold text-parchment">
           {product.name}
         </h3>
+        {product.note && (
+          <p className="text-xs font-medium text-gold-600">{product.note}</p>
+        )}
 
         <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
           <span

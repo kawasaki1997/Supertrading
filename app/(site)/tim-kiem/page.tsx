@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { getT } from "@/lib/i18n";
+import { productNote } from "@/lib/product-note";
 import { ProductCard } from "@/components/sections/ProductCard";
 
 export const dynamic = "force-dynamic";
@@ -23,6 +24,7 @@ export default async function SearchPage({
         },
         orderBy: { sold: "desc" },
         take: 60,
+        include: { category: { select: { slug: true } } },
       })
     : [];
 
@@ -36,6 +38,7 @@ export default async function SearchPage({
     badge: p.badge,
     image: p.image,
     deliveryType: p.deliveryType,
+    note: productNote(p.category.slug),
   }));
 
   return (

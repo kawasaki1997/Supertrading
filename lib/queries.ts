@@ -1,5 +1,6 @@
 import { prisma } from "./db";
 import type { UICategory } from "./types";
+import { productNote } from "./product-note";
 
 /** Categories + their active products, ready to hand to (client) UI components. */
 export async function getShopData(): Promise<UICategory[]> {
@@ -25,6 +26,7 @@ export async function getShopData(): Promise<UICategory[]> {
       badge: p.badge,
       image: p.image,
       deliveryType: p.deliveryType,
+      note: productNote(c.slug),
     })),
   }));
 }

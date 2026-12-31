@@ -1,6 +1,7 @@
 import { SlidersHorizontal } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { getT } from "@/lib/i18n";
+import { productNote } from "@/lib/product-note";
 import { ProductCard } from "@/components/sections/ProductCard";
 
 export const dynamic = "force-dynamic";
@@ -33,6 +34,7 @@ export default async function ShopPage({
     },
     orderBy,
     take: 120,
+    include: { category: { select: { slug: true } } },
   });
 
   const items = products.map((p) => ({
@@ -45,6 +47,7 @@ export default async function ShopPage({
     badge: p.badge,
     image: p.image,
     deliveryType: p.deliveryType,
+    note: productNote(p.category.slug),
   }));
 
   const selectCls =
